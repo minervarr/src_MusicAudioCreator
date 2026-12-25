@@ -1,0 +1,28 @@
+# Build output
+build/
+
+# Machine-specific files written by clangd-ready (absolute paths into ~/.cache)
+.cache/
+.clangd
+compile_commands.json
+
+# LaTeX byproducts (documents are not rendered by default)
+*.aux
+*.log
+*.out
+*.toc
+
+# Score PDF: the edition's licence is unverified, so it is not distributed.
+# See reference/README.tex
+reference/partituras/*.pdf
+
+# Large scanned scores the author dropped in (183 MB). See assets/README.tex
+assets/*.pdf
+dist/
+# Exportaciones generadas (binarios grandes, se regeneran con `nava exportar`)
+salidas/
+__pycache__/
+*.pyc
+
+# Pruebas externas (transcripcion con IA, msg 134): entornos uv, musica del autor, resultados
+laboratorio/
