@@ -1,0 +1,23 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{ESSENCE of src\_MusicCreator (library \code{nava})}\date{2026-12-26}\author{}
+\begin{document}\maketitle
+\section*{What it is}
+\code{nava} is a pure C++23 library (standard library only) that renders the \code{.nava} music description, a continuous function of time with exact rational timing, into audio. It has no interface of its own. It has two paths separated by a wall:
+\begin{itemize}[nosep]
+\item \code{nava\_preciso} (\code{src/}, \code{instrumentos/*/preciso}): the faithful references (double-double, certified rounding, \code{fm} correctly rounded math), the \code{.brava} format, the community protocol, the DSD loop, WAV/DSF writers, the parser and the shared definition of the music. Everything an export is made of.
+\item \code{nava\_sin\_precision} (\code{src/sin\_precision}, \code{instrumentos/*/sin\_precision}): the fast preview (Sampler, renderer, C adapter \code{include/nava/nava\_c.h}). It may use the precise side, never the other way round.
+\item \code{nava\_muro}: a shared copy of the precise objects linked with \code{--no-undefined}; it stops the build if the wall is crossed. The \code{nava} INTERFACE target links both paths.
+\end{itemize}
+The digital instruments (\code{instrumentos/organo, piano, viola, sinte}) are part of the library, each with its own code and nothing shared between them.
+\section*{Deliberately NOT inside}
+The \code{nava} command line tool, all tests, oracles in Python, measurement and transcription tools, examples and presets live in \code{test\_MusicCreator}. The manual, the decision log and the retired code live in \code{doc\_MusicCreator}. Build presets (\code{CMakePresets.json}) are per developer and live in \code{test\_MusicCreator}. Author files (scores, scans, exports, the lab) are never shipped.
+\section*{What a platform repo or consumer must provide}
+The library needs only a C++23 compiler and pthreads. There is no GUI, so no \code{src\_<platform>\_MusicCreator} repo exists; none is planned. A host (for example Matrix\_Player) provides audio output and calls the C adapter or links the \code{nava} target.
+\section*{Bundled libraries}
+None.
+\section*{How to embed}
+Add this repo as a submodule named \code{src\_MusicCreator} and call \code{add\_subdirectory(src\_MusicCreator)}: as a subproject it builds only the libraries (\code{nava}, \code{nava\_preciso}, \code{nava\_sin\_precision}, \code{nava\_muro}). Standalone: \code{cmake -S src\_MusicCreator -B build}. Include headers as \code{<nava/...>}.
+\end{document}
