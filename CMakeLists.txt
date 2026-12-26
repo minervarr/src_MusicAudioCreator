@@ -63,4 +63,4 @@ if(NOT PROJECT_IS_TOP_LEVEL)
     return()
 endif()
 
-# Tests, examples and benchmarks live in the sibling repository test-music-creator (its CMakeLists builds this one).
+# Tests, examples and benchmarks live in the sibling repository test_MusicCreator (its CMakeLists builds this one).
