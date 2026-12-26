@@ -63,8 +63,4 @@ if(NOT PROJECT_IS_TOP_LEVEL)
     return()
 endif()
 
-add_executable(nava_tool tools/nava/main.cc)
-set_target_properties(nava_tool PROPERTIES OUTPUT_NAME nava)
-target_link_libraries(nava_tool PRIVATE nava)
-
 # Tests, examples and benchmarks live in the sibling repository test-music-creator (its CMakeLists builds this one).
